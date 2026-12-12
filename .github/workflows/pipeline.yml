@@ -1,0 +1,44 @@
+name: Reproduce results
+
+# Runs the full pipeline on the public PETS 2009 video and commits the
+# figures, metrics and demo GIF back to the repository.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["*.py", "requirements.txt", ".github/workflows/pipeline.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Download video (OpenCV samples / PETS 2009 S2L1)
+        run: |
+          mkdir -p data
+          curl -sL -o data/vtest.avi https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/vtest.avi
+      - name: Track people (YOLOv8-pose + ByteTrack)
+        run: python track.py
+      - name: Calibrate + gait metrics
+        run: python gait.py
+      - name: Figures + annotated video
+        run: python visualize.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add outputs
+          git commit -m "Update results from pipeline run" || echo "nothing to commit"
+          git push
