@@ -1,0 +1,24 @@
+{
+  "calibration": {
+    "k": 0.20372097214596177,
+    "y_horizon": -121.30882411623045,
+    "camera_height_m": 8.34474714160497,
+    "n_fit": 2003,
+    "inlier_ratio": 0.7393909136295557
+  },
+  "focal_px": 665.1075101064489,
+  "fov_sensitivity": [
+    {
+      "hfov_deg": 50,
+      "median_speed": 0.99
+    },
+    {
+      "hfov_deg": 60,
+      "median_speed": 0.95
+    },
+    {
+      "hfov_deg": 70,
+      "median_speed": 0.96
+    }
+  ]
+}
