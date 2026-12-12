@@ -1,0 +1,5 @@
+data/
+*.pt
+outputs/tracks.csv
+outputs/annotated.mp4
+__pycache__/
